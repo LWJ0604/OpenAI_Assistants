@@ -1,7 +1,11 @@
-# [OpenAi Assistants](https://assistants.streamlit.app/)
+# OpenAI Assistants & OLED DAQ Tools
+
+This repository contains two main applications:
+
+## 1. [OpenAI Assistants](https://assistants.streamlit.app/)
 
 * This app presents OpenAI assistants using OpenAI's Assistants API
-  
+
   - Users can create their own custom chat bots or assistants using tools
     such as retrieval and code interpreter.
 
@@ -19,8 +23,204 @@
 * Your OpenAI API key is required to run this code. You can obtain an API key
   from https://platform.openai.com/account/api-keys.
 
-## Usage
+### Usage
 ```python
 streamlit run OpenAI_assistants.py
 ```
 [![Exploring the App: A Visual Guide](files/Streamlit_Assistants_App.png)](https://youtu.be/ACGFIIfF8EA)
+
+---
+
+## 2. OLED DAQ Tool
+
+### 🔬 Overview
+
+A comprehensive web-based tool for electrical characterization of OLED (Organic Light-Emitting Diode)
+devices using data acquisition (DAQ) systems with advanced polar coordinate visualization.
+
+### ✨ Features
+
+- **Electrical Characterization**
+  - I-V (Current-Voltage) sweep measurements
+  - Pulsed voltage measurements
+  - Real-time data acquisition
+  - Automated device characterization
+
+- **Performance Metrics**
+  - Current density (J) calculation
+  - Luminance (L) measurement
+  - Luminous efficacy (cd/A)
+  - Power efficiency (lm/W)
+  - Turn-on voltage detection
+
+- **Visualization**
+  - Cartesian plots (I-V, J-V-L characteristics)
+  - Polar coordinate plots for angular distribution
+  - Lambertian pattern comparison
+  - Interactive plots with Plotly
+  - Export-ready publication-quality figures
+
+- **DAQ Support**
+  - Simulated DAQ (for testing)
+  - Extensible architecture for real DAQ devices
+  - Support for NI-DAQmx (planned)
+  - Serial/USB DAQ devices (planned)
+
+### 📦 Installation
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 🚀 Usage
+
+```bash
+# Run the OLED DAQ application
+streamlit run oled_daq_app.py
+```
+
+Or use the modules programmatically:
+
+```python
+from oled_daq import SimulatedDAQ, OLEDCharacterizer
+from oled_polar_plot import OLEDPolarPlotter
+
+# Initialize DAQ
+daq = SimulatedDAQ()
+daq.connect()
+
+# Perform measurement
+characterizer = OLEDCharacterizer(daq)
+measurement = characterizer.iv_sweep(
+    v_start=0, v_end=10, v_step=0.1, device_id="OLED_001"
+)
+
+# Create plots
+plotter = OLEDPolarPlotter()
+fig = plotter.plot_current_polar(measurement)
+fig.savefig("oled_polar_plot.png")
+
+# Disconnect
+daq.disconnect()
+```
+
+### 📊 Key Modules
+
+- `oled_daq.py` - Core DAQ interface and measurement classes
+- `oled_polar_plot.py` - Polar and Cartesian plotting utilities
+- `oled_daq_app.py` - Streamlit web application
+
+### 🔬 Measurement Types
+
+#### I-V Sweep
+Continuous voltage sweep from start to end voltage with configurable step size.
+Measures current and optional luminance at each voltage point.
+
+#### Pulsed Measurement
+Applies voltage pulses to the device for degradation studies and transient behavior analysis.
+
+### 📈 Calculated Parameters
+
+| Parameter | Unit | Description |
+|-----------|------|-------------|
+| Current Density (J) | mA/cm² | Current normalized by device area |
+| Power Density | mW/cm² | Electrical power per unit area |
+| Luminance (L) | cd/m² | Brightness measurement |
+| Luminous Efficacy | cd/A | Current efficiency |
+| Power Efficiency | lm/W | Overall power efficiency |
+
+### 🎯 Polar Plotting
+
+The tool provides specialized polar coordinate visualization for:
+- **Current distribution** - Angular current density distribution
+- **Luminance pattern** - Emission intensity vs. viewing angle
+- **Efficiency mapping** - Angular efficiency distribution
+- **Lambertian comparison** - Compare with ideal diffuse emitter
+
+### 📚 Technical Background
+
+#### OLED I-V Characteristics
+OLED devices exhibit diode-like I-V behavior modeled by the Shockley equation:
+```
+I = I₀(exp(qV/nkT) - 1)
+```
+
+#### Lambertian Emission
+Ideal OLEDs follow Lambertian emission pattern:
+```
+I(θ) = I₀ × cos(θ)
+```
+where θ is the viewing angle from surface normal.
+
+### 🧪 Example Workflow
+
+1. **Connect to DAQ** - Select and connect to your DAQ device
+2. **Configure Measurement** - Set voltage range, step size, and delays
+3. **Run Measurement** - Execute I-V sweep or pulsed measurement
+4. **Analyze Data** - View calculated metrics and performance parameters
+5. **Generate Plots** - Create polar and Cartesian visualizations
+6. **Export Results** - Download data (CSV) and plots (PNG)
+
+### 🎨 Visualization Examples
+
+The tool generates various plot types:
+- I-V characteristics (log and linear scale)
+- J-V-L combined characteristics
+- Polar current density distribution
+- Polar luminance distribution
+- Polar efficiency mapping
+- Multi-device comparison plots
+
+### 🔧 Extending the Tool
+
+#### Adding Custom DAQ Support
+
+```python
+from oled_daq import DAQInterface
+
+class CustomDAQ(DAQInterface):
+    def connect(self) -> bool:
+        # Implement connection logic
+        pass
+
+    def read_voltage(self) -> float:
+        # Implement voltage reading
+        pass
+
+    def read_current(self) -> float:
+        # Implement current reading
+        pass
+
+    def set_voltage(self, voltage: float):
+        # Implement voltage setting
+        pass
+```
+
+### 📄 License
+
+MIT License - Copyright (c) 2024-2025 T.-W. Yoon (LWJ0604)
+
+### 👤 Author
+
+**T.-W. Yoon (LWJ0604)**
+- OLED DAQ Tool: 2025-11-17
+- OpenAI Assistants: 2024-01
+
+---
+
+## Dependencies
+
+See `requirements.txt` for complete list:
+- `streamlit` - Web application framework
+- `numpy` - Numerical computing
+- `pandas` - Data manipulation
+- `matplotlib` - Static plotting
+- `plotly` - Interactive plotting
+- `openai` - OpenAI API (for Assistants app)
+
+---
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit pull requests or open issues.

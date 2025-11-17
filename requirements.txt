@@ -2,3 +2,7 @@ openai
 streamlit
 requests
 audio_recorder_streamlit
+numpy
+pandas
+matplotlib
+plotly
